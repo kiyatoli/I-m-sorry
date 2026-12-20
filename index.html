@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm sorry 💌</title>
+<style>
+  :root{--rose:#e8456b;--blush:#ffd9e2;--ink:#4a1226;--bg1:#fff0f3;--bg2:#ffd0dc;--card:#ffffffd9;--gold:#f2b45a}
+  @media (prefers-color-scheme: dark){:root{--bg1:#2a0c1a;--bg2:#4a1430;--ink:#ffe7ee;--card:#3a1226d9;--blush:#6b2442}}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:Georgia,"Palatino Linotype",serif;background:radial-gradient(circle at 20% 10%,var(--bg1),var(--bg2));color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card{position:relative;z-index:2;width:min(92vw,520px);max-height:94vh;overflow:auto;background:var(--card);backdrop-filter:blur(6px);border-radius:28px;padding:32px 26px;text-align:center;box-shadow:0 20px 60px #e8456b33}
+  .emoji{font-size:80px;line-height:1;display:block;margin-bottom:6px}
+  .beat{animation:beat 1.2s infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+  h1{font-size:clamp(25px,6vw,32px);margin:8px 0 12px;line-height:1.25}
+  p{margin:0 0 14px;line-height:1.6;font-size:18px}
+  .small{font-size:15px;font-style:italic;opacity:.85}
+  .btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;min-height:70px}
+  button{font:inherit;font-weight:bold;border:0;border-radius:999px;cursor:pointer;padding:14px 28px;font-size:17px;background:var(--blush);color:var(--ink);transition:transform .15s}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  button.main{background:var(--rose);color:#fff;font-size:20px;box-shadow:0 8px 20px #e8456b66}
+  .hidden{display:none}
+  .meter{display:inline-block;background:var(--blush);border-radius:12px;padding:8px 14px;font-size:15px}
+  .when{display:inline-block;background:var(--rose);color:#fff;border-radius:16px;padding:12px 22px;font-size:24px;font-weight:bold;margin:6px 0 14px}
+  .float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards}
+  @keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.beat{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- 1: apology -->
+<main class="card" id="s1">
+  <span class="emoji">🥺</span>
+  <h1 id="t1">I'm sorry, my love.</h1>
+  <p id="msg">I messed up, and I know it. You have every right to be upset. I'm not here to make excuses. I'm here to say I hear you and I'm truly sorry.</p>
+  <p class="small">(I wrote this 14 times. The first 13 were worse. 😅)</p>
+  <div class="meter">Sorry level: 💯 / 100</div>
+  <div class="btns"><button class="main" id="next">Keep reading</button></div>
+</main>
+
+<!-- 2: the funny ask -->
+<main class="card hidden" id="s2">
+  <span class="emoji beat" id="emoji">🥹</span>
+  <h1 id="t2">Will you let me take you on a date to make it up to you?</h1>
+  <p class="small" id="sub">(Please say yes. My heart is typing this.)</p>
+  <div class="btns" id="btns">
+    <button class="main" id="yes">Yes, I'll go 💖</button>
+    <button id="no">No</button>
+  </div>
+</main>
+
+<!-- 3: yes -->
+<main class="card hidden" id="s3">
+  <span class="emoji beat">🥰</span>
+  <h1>She said YES!!! 🎉</h1>
+  <p>It's a date. I'll pick you up:</p>
+  <div class="when" id="when">Tomorrow at 9 💞</div>
+  <p id="final">I'll be on time, I'll listen first, and I'll make it right. Thank you for giving me a chance. — <span id="me">Your Boyfriend</span> 💌</p>
+</main>
+
+<script>
+  // ✏️ EDIT THESE ✏️
+  const HER_NAME  = "Lubukoo";                 // e.g. "Selam" (optional)
+  const YOUR_NAME = "Ur Hubby";
+  const WHEN      = "Tomorrow at 10 💞"; // add AM/PM if you want, e.g. "Tomorrow at 9 PM 💞"
+  const MESSAGE   = "BTM BTM BTM BTM NEW WEDEDE MADRGESH YANEKONJO MIST";                 // optional: your own apology to replace the default
+
+  const $ = id => document.getElementById(id);
+  if (HER_NAME) $("t1").textContent = `I'm sorry, ${HER_NAME}.`;
+  if (MESSAGE)  $("msg").textContent = MESSAGE;
+  $("when").textContent = WHEN;
+  $("me").textContent = YOUR_NAME;
+
+  function show(id){ ["s1","s2","s3"].forEach(s => $(s).classList.add("hidden")); $(id).classList.remove("hidden"); }
+
+  const noLines = [
+    ["Please don't say no, my love... 🥺","🥺"],
+    ["Give me one chance, my queen. 😢","😢"],
+    ["I'll bring snacks. Just saying. 🍫","🍫"],
+    ["The 'No' button is broken, use 'Yes'. 🛠️","🛠️"],
+    ["I deserve this, but my heart is fragile... 💔","💔"],
+    ["The Yes button keeps getting bigger. Suspicious. 😏","😏"],
+    ["You're running out of 'No's, babe. 🏃","🏃"],
+    ["Plot twist: 'No' doesn't work here. 💘","💘"]
+  ];
+  let n = 0, scale = 1;
+  const yes = $("yes"), no = $("no");
+
+  function dodge(){
+    if (n < 5) return;
+    no.style.position = "fixed";
+    const pad = 20;
+    no.style.left = (Math.random() * (innerWidth - no.offsetWidth - pad*2) + pad) + "px";
+    no.style.top  = (Math.random() * (innerHeight - no.offsetHeight - pad*2) + pad) + "px";
+  }
+  function sayNo(e){
+    if (e) e.preventDefault();
+    const [txt, em] = noLines[Math.min(n, noLines.length - 1)];
+    $("t2").textContent = txt; $("emoji").textContent = em; $("sub").textContent = "";
+    n++; scale += 0.2;
+    yes.style.transform = `scale(${scale})`; yes.style.margin = `0 ${scale * 8}px`;
+    if (n > 6) no.style.transform = "scale(.7)";
+    dodge();
+  }
+  no.addEventListener("click", sayNo);
+  no.addEventListener("mouseenter", dodge);
+  no.addEventListener("touchstart", e => { if (n >= 5) sayNo(e); }, {passive:false});
+
+  function rain(chars, count){
+    for(let i=0;i<count;i++){
+      const s=document.createElement("span"); s.className="float";
+      s.textContent=chars[Math.floor(Math.random()*chars.length)];
+      s.style.left=Math.random()*100+"vw"; s.style.fontSize=(18+Math.random()*28)+"px";
+      s.style.animationDuration=(4+Math.random()*5)+"s"; s.style.animationDelay=(Math.random()*2)+"s";
+      document.body.appendChild(s); setTimeout(()=>s.remove(),11000);
+    }
+  }
+  rain(["💗","💕","✨"],6);
+  setInterval(()=>rain(["💗","💕","🌹"],2),2000);
+
+  $("next").onclick = () => show("s2");
+  yes.onclick = () => { show("s3"); rain(["💖","🎉","🌹","💘","🥂","✨","💐"],60); };
+</script>
+</body>
+</html>
